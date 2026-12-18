@@ -1,14 +1,16 @@
 # KarRelay
 
-Low-latency SRT fan-out relay with frame-accurate timecode injection.
-One binary, no dependencies to install, a web interface for everything.
+KarRelay distributes live SRT streams to multiple viewers, switches between
+sources at keyframes and injects SEI timecode for frame-accurate playback.
 
-[**Download 0.7.5**](https://github.com/unclekara/KarRelay/releases/latest)
+**All features are free for personal and commercial use.** No activation,
+subscriptions or licence limits on sources, viewers or machines.
+
+[**Download 0.8.0**](https://github.com/unclekara/KarRelay/releases/tag/v0.8.0)
 · Windows and Linux, 64-bit
 
-> This repository carries the description and the releases. **KarRelay
-> is not open source and its source is not published** — see
-> [LICENSE](LICENSE). The binaries are free to download and run.
+This repository hosts releases and documentation. KarRelay is proprietary.
+See [LICENSE](LICENSE) for distribution terms.
 
 [SRT](https://github.com/Haivision/srt) (Secure Reliable Transport) is
 an open-source video transport protocol originally created and
@@ -70,8 +72,9 @@ the two encoders run on clocks that were never synchronised.
 Audio is spliced separately from video, because audio has no equivalent
 of an IDR to cut at. The outgoing source keeps providing audio for up to
 100 ms while the new source's video is already on air, and the audio
-switch commits on the first clean frame boundary. No instant of audio is
-ever sent twice, and none is skipped.
+switch normally commits at a clean frame boundary. If the wait expires or
+the buffer would exceed 4096 packets, the relay forwards the new audio
+without alignment.
 
 Measured over ten switches on two outputs of one vMix instance: no
 gaps, no backward steps in the timeline, no duplicated audio, nothing
@@ -104,8 +107,6 @@ the far relay restarts, and can carry their own passphrase. A target
 pointing back at this relay's own port is refused, because that feeds
 the stream into itself and nothing about the symptoms would say so.
 
-Free on every licence.
-
 **Timecode for frame-accurate sync**
 
 KarRelay can inject a small SEI message carrying UTC microseconds into
@@ -115,12 +116,11 @@ so several screens showing the same feed show the same frame.
 
 **Operation**
 
-- **System tray** app on Windows and desktop Linux: status icon, open
-  the UI, quit. No console window.
+- **Windows tray app** with a status icon and a shortcut to the web interface.
 - **Headless** build for servers and systemd.
-- **Web interface** for sources, viewers, settings and licence state.
+- **Web interface** for sources, channels, viewers and settings.
 - **Operator credentials** on the interface and the API. A fresh install
-  accepts `admin` / `admin`; change both on the About tab.
+  accepts `admin` / `admin`; change both on the Settings tab.
 - **Listen address** — restrict the interface to one network, or to the
   relay machine itself, and the port disappears from everywhere else.
 - **TLS** for the interface, one click, with a certificate generated for
@@ -135,7 +135,7 @@ so several screens showing the same feed show the same frame.
    unpack. There is nothing to install and no DLLs to place.
 2. Run `karrelay-tray.exe` (Windows desktop) or `./karrelay` (Linux).
 3. Open <http://localhost:8484/> and sign in with `admin` / `admin`.
-4. **Change the password** on the About tab.
+4. **Change the password** on the Settings tab.
 5. Sources → Add. Pick listener mode, give it an input port and an
    output port.
 
@@ -158,45 +158,24 @@ ffmpeg -re -f lavfi -i testsrc=size=1280x720:rate=30 \
 With a source on input port 9000 and output port 9001, any SRT receiver
 can then watch `srt://<relay-host>:9001?mode=caller`.
 
-## Free and paid
+## Upgrading to 0.8.0
 
-Everything above works without a licence key, within these limits:
+Stop KarRelay and extract the new archive into the existing directory.
+Keep your `karrelay.json`. All features work offline without activation.
 
-| | Free | Paid |
-|---|---|---|
-| Sources at once | 1 | unlimited |
-| Viewers per source | 3 | unlimited |
-| Switching between sources | — | ✓ |
-| Timecode injection | — | ✓ |
-| API access from outside the local network | — | ✓ |
-| SRT link encryption, stream-id whitelist, statistics, H.265 | ✓ | ✓ |
-| Encrypted web interface (TLS) | ✓ | ✓ |
-| Push replication to another KarRelay | ✓ | ✓ |
-
-Activation is checked once and cached locally, signed, so the relay
-keeps running with no network. A seven-day trial is available per
-machine from the licence panel in the UI.
-
-## Not built yet
-
-Nothing in the table above is outstanding — push replication was the
-last of it, and arrived in 0.7.
-
-Custom metadata injection, webhooks on events and interface branding
-have been mentioned in earlier plans. They are not built and are not
-planned; if they ever appear they will not change what is free and what
-is paid.
+Remote API access now follows the web listener settings and operator
+authentication. Check the listen address and credentials before restarting.
+See the [changelog](CHANGELOG.md) for API changes and reconnect improvements.
 
 ## Security
 
-Three things, none of them behind a paid tier, and worth the minute
-each takes:
+Check these settings before making the service reachable over the network.
 
 1. **Change the password.** A fresh install accepts `admin` / `admin`
-   so you can get in; until you change it on the About tab, so can
+   so you can get in; until you change it on the Settings tab, so can
    anyone who can reach the port. The relay says so in its log on every
    start.
-2. **Turn on TLS**, also on the About tab. Without it the password
+2. **Turn on TLS**, also on the Settings tab. Without it the password
    crosses the network in the clear. The certificate is generated for
    you and your browser will warn once because nobody signed it —
    compare the fingerprint it shows with the one in the UI, then accept

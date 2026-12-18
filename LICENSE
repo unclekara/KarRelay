@@ -10,9 +10,8 @@ code is not published.
 1. Permission granted
 ---------------------
 
-You may download, install and run KarRelay, on as many machines as you
-like, subject to the limits of the tier your installation is activated
-for. Free use requires no licence key.
+You may download, install and run all features of KarRelay free of charge
+on any number of machines without activation or usage limits.
 
 You may use it commercially and to earn money. Specifically, and without
 needing any further agreement, you may:
@@ -55,24 +54,13 @@ Without written permission you may not:
   - decompile, disassemble or reverse engineer the software, or attempt
     to derive its source code, except to the extent that applicable law
     expressly permits despite this restriction;
-  - modify or create derivative works of the software;
-  - remove, disable or circumvent the licensing and activation
-    mechanism, or the tier limits it enforces.
+  - modify or create derivative works of the software.
 
 
-4. Tiers, activation and payment
---------------------------------
+4. Availability
+---------------
 
-Some capabilities require a paid activation, which is checked against a
-signed envelope cached locally so the relay keeps working offline. Which
-capabilities those are is stated in the documentation for each release.
-Transport encryption for the web interface will never be behind a paid
-tier.
-
-Paid activations are non-refundable once issued, except where refund is
-required by applicable law. If an activation does not work, that is a
-fault to be fixed rather than a refund question — write and it will be
-sorted out.
+All features are available without payment or activation.
 
 
 5. Term
@@ -83,10 +71,7 @@ if you breach any of its terms. On termination you must stop using the
 software and remove your installations. Sections 6 and 7 survive
 termination.
 
-Termination of this licence does not by itself revoke a paid activation
-you hold, and nothing here is a licence to the third-party components in
-section 6 — those are governed by their own terms, which do not
-terminate with this one.
+Third-party components remain subject to their own terms under section 6.
 
 
 6. Third-party components
@@ -126,7 +111,7 @@ All other trademarks are the property of their respective owners.
 Contact
 -------
 
-Licensing, purchases and anything that needs an answer in writing:
+For questions about usage and distribution, contact
 
   Alexander Karabatov
   hellokarabatov@gmail.com

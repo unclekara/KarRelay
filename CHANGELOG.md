@@ -13,7 +13,23 @@ describes behaviour rather than code.
 > (see 0.7.3), and 0.7.3 can tell you a change was saved when it was
 > not (see 0.7.4). 0.7.4 itself is sound — it is withdrawn only
 > because 0.7.5 replaces it. If you are running any of them, take
-> 0.7.5.
+> 0.8.0.
+
+## [0.8.0] — 2026-12-18
+
+**KarRelay is now completely free for personal and commercial use.** Every installation includes multi-source switching, SEI timecode injection, replication and remote API access. There are no licence limits on sources, viewers or machines. No key, trial or activation server is required.
+
+### Streaming improvements
+
+- Reconnecting an encoder refreshes codec and video/audio PID detection. A pending switch is cancelled if the codecs no longer match.
+- Audio buffering during a switch is capped at 4096 TS packets. On overflow, the relay forwards audio without waiting for alignment and increments `audio_buffer_overflows`.
+- Channel statistics remain available while the relay processes a large switch.
+
+### Upgrading from 0.7.x
+
+Back up `karrelay.json`, stop the relay and unpack the new archive into the existing directory. Keep your configuration. Old activation files are ignored. Integrations should stop calling `/api/license` and `/api/license/trial`.
+
+**Review remote access before restarting.** The API is now available from any network that can reach the configured web listener. Change the default `admin` password, restrict the listen address in **Settings** and enable TLS for remote access.
 
 ## [0.7.5] — 2026-10-06
 
